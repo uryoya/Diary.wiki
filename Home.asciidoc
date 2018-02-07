@@ -1,6 +1,9 @@
 Welcome to the Diary wiki!
 
 ## API
+
+- HTTP_METHOD `/path/to/endpoint` リクエストボディ => レスポンスボディ
+
 ### Authentication
 - POST `/api/signin` JSON:SigninObject => JSON:MessageObject
 - POST `/api/signout` => JSON:MessageObject
