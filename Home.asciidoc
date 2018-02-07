@@ -29,4 +29,5 @@ Welcome to the Diary wiki!
 - POST `/api/diaries/:id/comments` JSON:CommentObject => JSON:MessageObject
 - GET `/api/diaries/:id/comments` => JSON:[]CommentObject (全てのコメントを古い順で)
 - GET `/api/diaries/:id/comments/:id` => JSON:CommentObject
+- PUT `/api/diaries/:id/comments/:id` JSON:CommentObject => JSON:CommentObject
 - DELETE `/api/diaries/:id/comments/:id` => JSON:MessageObject
