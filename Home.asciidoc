@@ -1,1 +1,26 @@
 Welcome to the Diary wiki!
+
+## API
+### Authentication
+- POST `/api/signin` JSON:SigninObject => JSON:MessageObject
+- POST `/api/signout` => JSON:MessageObject
+
+### User
+- POST `/api/users` JSON:UserObject => JSON:MessageObject,UserObject
+- GET `/api/users` => JSON:[]UserObject
+- GET `/api/users/me` => JSON:UserObject
+- GET `/api/users/:id` => JSON:UserObject
+- GET `/api/users/:login` => JSON:UserObject
+- PUT `/api/users/me` JSON:UserObject => JSON:MessageObject,UserObject
+- PUT `/api/users/me/avatar` BLOB:*.jpg => JSON:MessageObject,UserObejct
+- DELETE `/api/users/me` => JSON:MessageObject
+- DELETE `/api/users/:id` => JSON:MessageObject
+  * Admin only
+- DELETE `/api/users/:login` => JSON:MessageObject
+  * Admin only
+
+### Diary
+- POST `/api/diaries` JSON:DiaryObject => JSON:MessageObject,DiaryObject
+- GET `/api/diaries` => JSON:[]DiaryObject (新着10件)
+- GET `/api/diaries/:id` => JSON:DiaryObject
+- DELETE `/api/diaries/:id` => JSON:MessageObject
