@@ -24,3 +24,9 @@ Welcome to the Diary wiki!
 - GET `/api/diaries` => JSON:[]DiaryObject (新着10件)
 - GET `/api/diaries/:id` => JSON:DiaryObject
 - DELETE `/api/diaries/:id` => JSON:MessageObject
+
+### Comment
+- POST `/api/diaries/:id/comments` JSON:CommentObject => JSON:MessageObject
+- GET `/api/diaries/:id/comments` => JSON:[]CommentObject (全てのコメントを古い順で)
+- GET `/api/diaries/:id/comments/:id` => JSON:CommentObject
+- DELETE `/api/diaries/:id/comments/:id` => JSON:MessageObject
