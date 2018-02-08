@@ -4,6 +4,38 @@ Welcome to the Diary wiki!
 
 - HTTP_METHOD `/path/to/endpoint` リクエストボディ => レスポンスボディ
 
+**MessageObject**
+
+```javascript
+{
+   "message": String
+}
+```
+
+**UesrObject**
+
+```javascript
+{
+  "id": Int,  // User ID
+  "login": String,  // Login ID
+  "admin": Boolean  // 管理者かそれ以外
+}
+```
+
+**DiaryObject**
+
+```javascript
+{
+  "id": Int,  // Diary ID
+  "author": UserObject,  // 日報を書いた人
+  "title": String,
+  "body": String,
+  "create_at": DateTime,  // 作成日時
+  "last_update_at": DateTime  // 最終更新日時
+}
+```
+
+**CommentObject**
 ### Authentication
 - POST `/api/signin` JSON:SigninObject => JSON:MessageObject
 - POST `/api/signout` => JSON:MessageObject
