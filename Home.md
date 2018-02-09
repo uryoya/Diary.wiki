@@ -98,7 +98,7 @@ Welcome to the Diary wiki!
   * 👉 任意の日報につけられた全てのコメントを取得
 - GET `/api/diaries/:diary_id/comments/:comment_id` => JSON:CommentObject
   * 👉 任意のコメントをコメントIDから取得
-- PUT `/api/diaries/:idiary_d/comments/:comment_id` JSON:CommentObject => None
+- PUT `/api/diaries/:diary_id/comments/:comment_id` JSON:CommentObject => None
   * 👉 任意のコメントを更新
   * 📝 サインインユーザが書いた日報のみ更新できる
   * 📝 WebSocket APIから自分が更新したコメントが流れます。
