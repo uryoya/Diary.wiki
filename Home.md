@@ -137,7 +137,8 @@ Welcome to the Diary wiki!
   "title": String,  // 日報のタイトル
   "body": String,  // 日報の本文
   "create_at": DateTime,  // 作成日時
-  "last_update_at": DateTime  // 最終更新日時
+  "last_update_at": DateTime,  // 最終更新日時
+  "comments": []CommentObject
 }
 ```
 
