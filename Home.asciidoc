@@ -18,6 +18,7 @@ Welcome to the Diary wiki!
 {
   "id": Int,  // User ID
   "login": String,  // Login ID
+  "avatar_uri": String // アイコンのURL
   "admin": Boolean  // 管理者かそれ以外
 }
 ```
@@ -28,8 +29,8 @@ Welcome to the Diary wiki!
 {
   "id": Int,  // Diary ID
   "author": UserObject,  // 日報を書いた人
-  "title": String,
-  "body": String,
+  "title": String,  // 日報のタイトル
+  "body": String,  // 日報の本文
   "create_at": DateTime,  // 作成日時
   "last_update_at": DateTime  // 最終更新日時
 }
@@ -38,6 +39,14 @@ Welcome to the Diary wiki!
 **CommentObject**
 
 ```javascript
+{
+  "id": Int,  // Comment ID
+  "author": UserObject,  // コメントを書いた人
+  "diary_id": Int,  // コメントを付けた日報のID
+  "body": String,  // コメントの本文
+  "create_at": DateTime,  // 作成日時
+  "last_update_at": DateTime  // 最終更新日時
+}
 ```
 
 ### Authentication
