@@ -2,6 +2,12 @@ Welcome to the Diary wiki!
 
 ## API
 
+- これらのAPIは全て非公開APIで、サインインを除いて全て認証が必要です。
+- 認証にはセッションを採用しています。
+- セッションIDはサインインが成功した際に付与されます。サインアウトするとセッションIDは破棄されます。
+
+### Index
+
 - [Endpoints](#endpoints)
   * [Authentication](#authentication)
   * [User](#user)
