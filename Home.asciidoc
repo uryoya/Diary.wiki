@@ -17,7 +17,7 @@ Welcome to the Diary wiki!
 ```javascript
 {
   "id": Int,  // User ID
-  "login": String,  // Login ID
+  "login": String,  // Login ID (GitHubのログインIDと同じになります)
   "avatar_uri": String // アイコンのURL
   "admin": Boolean  // 管理者かそれ以外
 }
