@@ -2,12 +2,19 @@ Welcome to the Diary wiki!
 
 ## API
 
-[POOL](https://github.com/mookjp/pool)
+- [Endpoints](#endpoints)
+  * [Authentication](#authentication)
+  * [User](#user)
+  * [Diary](#diary)
+  * [Comment](#comment)
+- [Response Objects](#response-objects)
+  * [Message Object](#message-object)
+  * [User Object](#user-object)
+  * [Diary Object](#diary-object)
+  * [Comment Object](#comment-object)
 
-[Endpoints](#endpoints)
-
-<a name="endpoints"></a>
 ### Endpoints
+<a name="endpoints"></a>
 
 *example*
 
@@ -18,6 +25,7 @@ Welcome to the Diary wiki!
 >   * 📝 備考欄
 
 #### Authentication
+<a name="authentication"></a>
 
 - POST `/api/signin` JSON:SigninObject => JSON:MessageObject
   * 👉 サインイン
@@ -25,6 +33,8 @@ Welcome to the Diary wiki!
   * 👉 サインアウト
 
 #### User
+<a name="user"></a>
+
 - POST `/api/users` JSON:UserObject => JSON:MessageObject,UserObject
   * 👉 ユーザの追加
   * 📝 ユーザの追加のプロセスがまだはっきり決まっていない。（管理者のみが追加できるのか、誰でも追加できるのか）
@@ -50,6 +60,8 @@ Welcome to the Diary wiki!
   * 📝 管理者のみ
 
 #### Diary
+<a name="diary"></a>
+
 - POST `/api/diaries` JSON:DiaryObject => JSON:MessageObject,DiaryObject
   * 👉 サインインユーザから日報を投稿
 - GET `/api/diaries` => JSON:[]DiaryObject
@@ -65,6 +77,8 @@ Welcome to the Diary wiki!
   * 📝 サインインユーザが書いた日報のみ削除できる
 
 #### Comment
+<a name="comment"></a>
+
 - POST `/api/diaries/:id/comments` JSON:CommentObject => JSON:MessageObject
 - GET `/api/diaries/:id/comments` => JSON:[]CommentObject (全てのコメントを古い順で)
 - GET `/api/diaries/:id/comments/:id` => JSON:CommentObject
@@ -72,8 +86,10 @@ Welcome to the Diary wiki!
 - DELETE `/api/diaries/:id/comments/:id` => JSON:MessageObject
 
 ### Response Objects
+<a name="response-objects"></a>
 
 **MessageObject**
+<a name="message-object"></a>
 
 ```javascript
 {
@@ -82,6 +98,7 @@ Welcome to the Diary wiki!
 ```
 
 **UesrObject**
+<a name="user-object"></a>
 
 ```javascript
 {
@@ -93,6 +110,7 @@ Welcome to the Diary wiki!
 ```
 
 **DiaryObject**
+<a name="diary-object"></a>
 
 ```javascript
 {
@@ -106,6 +124,7 @@ Welcome to the Diary wiki!
 ```
 
 **CommentObject**
+<a name="comment-object"></a>
 
 ```javascript
 {
