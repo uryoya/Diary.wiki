@@ -185,8 +185,8 @@ Welcome to the Diary wiki!
 ```javascript
 {
   "id": Int,  // Comment ID
-  "author": UserObject,  // コメントを書いた人
   "diary_id": Int,  // コメントを付けた日報のID
+  "author": UserObject,  // コメントを書いた人
   "body": String,  // コメントの本文
   "create_at": DateTime,  // 作成日時
   "last_update_at": DateTime  // 最終更新日時
