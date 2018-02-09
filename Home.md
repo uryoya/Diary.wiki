@@ -69,7 +69,7 @@ Welcome to the Diary wiki!
   * 📝 デフォルトで新着10件
 - GET `/api/diaries/:diary_id` => JSON:DiaryObject
   * 👉 任意の日報を取得
-- GET `/api/diaries/:diary_id` => JSON:DiaryObject
+- PUT `/api/diaries/:diary_id` => JSON:DiaryObject
   * 👉 任意の日報を更新
   * 📝 サインインユーザが書いた日報のみ更新できる
 - DELETE `/api/diaries/:diary_id` => JSON:MessageObject
@@ -79,11 +79,18 @@ Welcome to the Diary wiki!
 #### Comment
 <a name="comment"></a>
 
-- POST `/api/diaries/:id/comments` JSON:CommentObject => JSON:MessageObject
-- GET `/api/diaries/:id/comments` => JSON:[]CommentObject (全てのコメントを古い順で)
-- GET `/api/diaries/:id/comments/:id` => JSON:CommentObject
-- PUT `/api/diaries/:id/comments/:id` JSON:CommentObject => JSON:CommentObject
-- DELETE `/api/diaries/:id/comments/:id` => JSON:MessageObject
+- POST `/api/diaries/:diary_id/comments` JSON:CommentObject => JSON:MessageObject
+  * 👉 任意の日報にコメントを投稿
+- GET `/api/diaries/:diary_id/comments` => JSON:[]CommentObject
+  * 👉 任意の日報につけられた全てのコメントを取得
+- GET `/api/diaries/:diary_id/comments/:comment_id` => JSON:CommentObject
+  * 👉 任意のコメントをコメントIDから取得
+- PUT `/api/diaries/:idiary_d/comments/:comment_id` JSON:CommentObject => JSON:CommentObject
+  * 👉 任意のコメントを更新
+  * 📝 サインインユーザが書いた日報のみ更新できる
+- DELETE `/api/diaries/:diary_id/comments/:comment_id` => JSON:MessageObject
+  * 👉 任意のコメントを削除
+  * 📝 サインインユーザが書いた日報のみ削除できる
 
 ### Response Objects
 <a name="response-objects"></a>
