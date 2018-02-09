@@ -46,9 +46,18 @@ Welcome to the Diary wiki!
 
 #### Diary
 - POST `/api/diaries` JSON:DiaryObject => JSON:MessageObject,DiaryObject
-- GET `/api/diaries` => JSON:[]DiaryObject (新着10件)
-- GET `/api/diaries/:id` => JSON:DiaryObject
-- DELETE `/api/diaries/:id` => JSON:MessageObject
+  * 👉 サインインユーザから日報を投稿
+- GET `/api/diaries` => JSON:[]DiaryObject
+  * 👉 すべての日報を取得
+  * 📝 デフォルトで新着10件
+- GET `/api/diaries/:diary_id` => JSON:DiaryObject
+  * 👉 任意の日報を取得
+- GET `/api/diaries/:diary_id` => JSON:DiaryObject
+  * 👉 任意の日報を更新
+  * 📝 サインインユーザが書いた日報のみ更新できる
+- DELETE `/api/diaries/:diary_id` => JSON:MessageObject
+  * 👉 任意の日報を削除
+  * 📝 サインインユーザが書いた日報のみ削除できる
 
 #### Comment
 - POST `/api/diaries/:id/comments` JSON:CommentObject => JSON:MessageObject
