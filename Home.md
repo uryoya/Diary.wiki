@@ -53,21 +53,20 @@ Welcome to the Diary wiki!
   * 📝 ユーザの追加のプロセスがまだはっきり決まっていない。（管理者のみが追加できるのか、誰でも追加できるのか）
 - GET `/api/users` => JSON:[]UserObject
   * 👉 ユーザ一覧
-- GET `/api/users/me` => JSON:UserObject
+- ~GET `/api/users/me` => JSON:UserObject~
   * 👉 サインインしているユーザ（自分自身）の情報を取得
-- GET `/api/users/:user_id` => JSON:UserObject
-  * 👉 任意のユーザの情報をユーザIDから取得
 - GET `/api/users/:login_id` => JSON:UserObject
   * 👉 任意のユーザの情報をログインIDから取得
-- PUT `/api/users/me` JSON:UserObject => JSON:UserObject
-  * 👉 サインインしているユーザ（自分自身）のデータを更新
-- PUT `/api/users/me/avatar` BLOB:*.jpg => JSON:UserObejct
-  * 👉 サインインしているユーザ（自分自身）のアイコンを更新
+- ~PUT `/api/users/me` JSON:UserObject => JSON:UserObject~
+- PUT `/api/users/:login_id` JSON:UserObject => JSON:UserObject
+  * 👉 ユーザのデータを更新
+  * 📝 サインインしているユーザ（自分自身）のみ
+- ~PUT `/api/users/me/avatar` BLOB:*.jpg => JSON:UserObejct~
+- PUT `/api/users/:login_id/avatar` BLOB:*.jpg => JSON:UserObejct
+  * 👉 ユーザのアイコンを更新
+  * 📝 サインインしているユーザ（自分自身）のみ
 - DELETE `/api/users/me` => None
   * 👉 サインインしているユーザ（自分自身）のアカウントを削除
-- DELETE `/api/users/:user_id` => None
-  * 👉 任意のユーザアカウントを削除（ユーザID指定）
-  * 📝 管理者のみ
 - DELETE `/api/users/:login_id` => None
   * 👉 任意のユーザアカウントを削除（ログインID指定）
   * 📝 管理者のみ
