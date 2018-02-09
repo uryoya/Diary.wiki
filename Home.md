@@ -15,6 +15,10 @@ Welcome to the Diary wiki!
   * [User](#user)
   * [Diary](#diary)
   * [Comment](#comment)
+- [Request Objects](#request-objects)
+  * [User Object](#req-user-object)
+  * [Diary Object](#req-diary-object)
+  * [Comment Object](#req-comment-object)
 - [Response Objects](#response-objects)
   * [Message Object](#message-object)
   * [User Object](#user-object)
@@ -102,6 +106,39 @@ Welcome to the Diary wiki!
   * 👉 任意のコメントを削除
   * 📝 サインインユーザが書いた日報のみ削除できる
   * 📝 WebSocket APIから自分が削除したコメントのイベントが流れます。
+
+### Request Objects
+
+- :memo: 更新(PUT)する際は、更新したい要素のみで送信できます。
+
+**UserObject**
+<a name="req-user-object"></a>
+
+```javascript
+{
+  "name": String,
+  "password": String,
+}
+```
+
+**DiaryObject**
+<a name="req-diary-object"></a>
+
+```javascript
+{
+  "title": String,
+  "body": String,
+}
+```
+
+**CommentObject**
+<a name="req-comment-object"></a>
+
+```javascript
+{
+  "body": String
+}
+```
 
 ### Response Objects
 <a name="response-objects"></a>
