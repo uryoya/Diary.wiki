@@ -16,6 +16,7 @@ Welcome to the Diary wiki!
   * [Diary](#diary)
   * [Comment](#comment)
 - [Request Objects](#request-objects)
+  * [Create User Object](#req-create-user-object)
   * [User Object](#req-user-object)
   * [Diary Object](#req-diary-object)
   * [Comment Object](#req-comment-object)
@@ -47,7 +48,7 @@ Welcome to the Diary wiki!
 #### User
 <a name="user"></a>
 
-- POST `/api/users` JSON:UserObject => JSON:UserObject
+- POST `/api/users` JSON:CreateUserObject => JSON:UserObject
   * 👉 ユーザの追加
   * 📝 ユーザの追加のプロセスがまだはっきり決まっていない。（管理者のみが追加できるのか、誰でも追加できるのか）
 - GET `/api/users` => JSON:[]UserObject
@@ -110,6 +111,17 @@ Welcome to the Diary wiki!
 ### Request Objects
 
 - :memo: 更新(PUT)する際は、更新したい要素のみで送信できます。
+
+**CreateUserObject**
+<a name="req-create-user-object"></a>
+
+```javascript
+{
+  "login": String,  // GitHubのログインID
+  "name": String,  // ユーザ表示名
+  "password": String,
+}
+```
 
 **UserObject**
 <a name="req-user-object"></a>
