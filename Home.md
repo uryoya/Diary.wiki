@@ -119,6 +119,7 @@ Welcome to the Diary wiki!
 {
   "login": String,  // GitHubのログインID
   "name": String,  // ユーザ表示名
+  "access_token": String,
   "password": String,
 }
 ```
@@ -129,6 +130,7 @@ Welcome to the Diary wiki!
 ```javascript
 {
   "name": String,
+  "access_token": String,
   "password": String,
 }
 ```
