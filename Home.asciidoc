@@ -2,6 +2,11 @@ Welcome to the Diary wiki!
 
 ## API
 
+[POOL](https://github.com/mookjp/pool)
+
+[Endpoints](#endpoints)
+
+<a name="endpoints"></a>
 ### Endpoints
 
 *example*
