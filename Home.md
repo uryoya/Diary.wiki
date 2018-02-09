@@ -5,7 +5,8 @@ Welcome to the Diary wiki!
 - これらのAPIは全て非公開APIで、サインインを除いて全て認証が必要です。
 - 認証にはセッションを採用しています。
 - セッションIDはサインインが成功した際に付与され、サインアウトすると破棄されます。
-- GET以外のレスポンスデータは基本的に **HTTPレスポンスコードのみ** とします。
+- GET以外のレスポンスデータは基本的にHTTPレスポンスコードのみとします。
+- データの追加・更新のレスポンスデータは、追加・更新後(最新版)のデータを返します。
 
 ### Index
 
@@ -34,15 +35,15 @@ Welcome to the Diary wiki!
 #### Authentication
 <a name="authentication"></a>
 
-- POST `/api/signin` JSON:SigninObject => JSON:MessageObject
+- POST `/api/signin` JSON:SigninObject => None
   * 👉 サインイン
-- POST `/api/signout` => JSON:MessageObject
+- POST `/api/signout` => None
   * 👉 サインアウト
 
 #### User
 <a name="user"></a>
 
-- POST `/api/users` JSON:UserObject => JSON:MessageObject,UserObject
+- POST `/api/users` JSON:UserObject => JSON:UserObject
   * 👉 ユーザの追加
   * 📝 ユーザの追加のプロセスがまだはっきり決まっていない。（管理者のみが追加できるのか、誰でも追加できるのか）
 - GET `/api/users` => JSON:[]UserObject
@@ -53,23 +54,23 @@ Welcome to the Diary wiki!
   * 👉 任意のユーザの情報をユーザIDから取得
 - GET `/api/users/:login_id` => JSON:UserObject
   * 👉 任意のユーザの情報をログインIDから取得
-- PUT `/api/users/me` JSON:UserObject => JSON:MessageObject,UserObject
+- PUT `/api/users/me` JSON:UserObject => JSON:UserObject
   * 👉 サインインしているユーザ（自分自身）のデータを更新
-- PUT `/api/users/me/avatar` BLOB:*.jpg => JSON:MessageObject,UserObejct
+- PUT `/api/users/me/avatar` BLOB:*.jpg => JSON:UserObejct
   * 👉 サインインしているユーザ（自分自身）のアイコンを更新
-- DELETE `/api/users/me` => JSON:MessageObject
+- DELETE `/api/users/me` => None
   * 👉 サインインしているユーザ（自分自身）のアカウントを削除
-- DELETE `/api/users/:user_id` => JSON:MessageObject
+- DELETE `/api/users/:user_id` => None
   * 👉 任意のユーザアカウントを削除（ユーザID指定）
   * 📝 管理者のみ
-- DELETE `/api/users/:login_id` => JSON:MessageObject
+- DELETE `/api/users/:login_id` => None
   * 👉 任意のユーザアカウントを削除（ログインID指定）
   * 📝 管理者のみ
 
 #### Diary
 <a name="diary"></a>
 
-- POST `/api/diaries` JSON:DiaryObject => JSON:MessageObject,DiaryObject
+- POST `/api/diaries` JSON:DiaryObject => JSON:DiaryObject
   * 👉 サインインユーザから日報を投稿
 - GET `/api/diaries` => JSON:[]DiaryObject
   * 👉 すべての日報を取得
@@ -79,25 +80,28 @@ Welcome to the Diary wiki!
 - PUT `/api/diaries/:diary_id` => JSON:DiaryObject
   * 👉 任意の日報を更新
   * 📝 サインインユーザが書いた日報のみ更新できる
-- DELETE `/api/diaries/:diary_id` => JSON:MessageObject
+- DELETE `/api/diaries/:diary_id` => None
   * 👉 任意の日報を削除
   * 📝 サインインユーザが書いた日報のみ削除できる
 
 #### Comment
 <a name="comment"></a>
 
-- POST `/api/diaries/:diary_id/comments` JSON:CommentObject => JSON:MessageObject
+- POST `/api/diaries/:diary_id/comments` JSON:CommentObject => None
   * 👉 任意の日報にコメントを投稿
+  * 📝 WebSocket APIから自分が投稿したコメントが流れます。
 - GET `/api/diaries/:diary_id/comments` => JSON:[]CommentObject
   * 👉 任意の日報につけられた全てのコメントを取得
 - GET `/api/diaries/:diary_id/comments/:comment_id` => JSON:CommentObject
   * 👉 任意のコメントをコメントIDから取得
-- PUT `/api/diaries/:idiary_d/comments/:comment_id` JSON:CommentObject => JSON:CommentObject
+- PUT `/api/diaries/:idiary_d/comments/:comment_id` JSON:CommentObject => None
   * 👉 任意のコメントを更新
   * 📝 サインインユーザが書いた日報のみ更新できる
-- DELETE `/api/diaries/:diary_id/comments/:comment_id` => JSON:MessageObject
+  * 📝 WebSocket APIから自分が更新したコメントが流れます。
+- DELETE `/api/diaries/:diary_id/comments/:comment_id` => None
   * 👉 任意のコメントを削除
   * 📝 サインインユーザが書いた日報のみ削除できる
+  * 📝 WebSocket APIから自分が削除したコメントのイベントが流れます。
 
 ### Response Objects
 <a name="response-objects"></a>
