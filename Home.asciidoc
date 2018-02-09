@@ -36,6 +36,10 @@ Welcome to the Diary wiki!
 ```
 
 **CommentObject**
+
+```javascript
+```
+
 ### Authentication
 - POST `/api/signin` JSON:SigninObject => JSON:MessageObject
 - POST `/api/signout` => JSON:MessageObject
