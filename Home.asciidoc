@@ -2,7 +2,49 @@ Welcome to the Diary wiki!
 
 ## API
 
-- HTTP_METHOD `/path/to/endpoint` リクエストボディ => レスポンスボディ
+### Endpoints
+
+*example*
+
+> **カテゴリ**
+>
+> * HTTP_METHOD `/path/to/endpoint` RequestObject => ResponseObject (APIの表示)
+>   - 👉 説明の文章
+>   - 📝 備考欄
+
+#### Authentication
+
+- POST `/api/signin` JSON:SigninObject => JSON:MessageObject
+- POST `/api/signout` => JSON:MessageObject
+
+#### User
+- POST `/api/users` JSON:UserObject => JSON:MessageObject,UserObject
+- GET `/api/users` => JSON:[]UserObject
+- GET `/api/users/me` => JSON:UserObject
+- GET `/api/users/:id` => JSON:UserObject
+- GET `/api/users/:login` => JSON:UserObject
+- PUT `/api/users/me` JSON:UserObject => JSON:MessageObject,UserObject
+- PUT `/api/users/me/avatar` BLOB:*.jpg => JSON:MessageObject,UserObejct
+- DELETE `/api/users/me` => JSON:MessageObject
+- DELETE `/api/users/:id` => JSON:MessageObject
+  * Admin only
+- DELETE `/api/users/:login` => JSON:MessageObject
+  * Admin only
+
+#### Diary
+- POST `/api/diaries` JSON:DiaryObject => JSON:MessageObject,DiaryObject
+- GET `/api/diaries` => JSON:[]DiaryObject (新着10件)
+- GET `/api/diaries/:id` => JSON:DiaryObject
+- DELETE `/api/diaries/:id` => JSON:MessageObject
+
+#### Comment
+- POST `/api/diaries/:id/comments` JSON:CommentObject => JSON:MessageObject
+- GET `/api/diaries/:id/comments` => JSON:[]CommentObject (全てのコメントを古い順で)
+- GET `/api/diaries/:id/comments/:id` => JSON:CommentObject
+- PUT `/api/diaries/:id/comments/:id` JSON:CommentObject => JSON:CommentObject
+- DELETE `/api/diaries/:id/comments/:id` => JSON:MessageObject
+
+### Response Objects
 
 **MessageObject**
 
@@ -48,34 +90,3 @@ Welcome to the Diary wiki!
   "last_update_at": DateTime  // 最終更新日時
 }
 ```
-
-### Authentication
-- POST `/api/signin` JSON:SigninObject => JSON:MessageObject
-- POST `/api/signout` => JSON:MessageObject
-
-### User
-- POST `/api/users` JSON:UserObject => JSON:MessageObject,UserObject
-- GET `/api/users` => JSON:[]UserObject
-- GET `/api/users/me` => JSON:UserObject
-- GET `/api/users/:id` => JSON:UserObject
-- GET `/api/users/:login` => JSON:UserObject
-- PUT `/api/users/me` JSON:UserObject => JSON:MessageObject,UserObject
-- PUT `/api/users/me/avatar` BLOB:*.jpg => JSON:MessageObject,UserObejct
-- DELETE `/api/users/me` => JSON:MessageObject
-- DELETE `/api/users/:id` => JSON:MessageObject
-  * Admin only
-- DELETE `/api/users/:login` => JSON:MessageObject
-  * Admin only
-
-### Diary
-- POST `/api/diaries` JSON:DiaryObject => JSON:MessageObject,DiaryObject
-- GET `/api/diaries` => JSON:[]DiaryObject (新着10件)
-- GET `/api/diaries/:id` => JSON:DiaryObject
-- DELETE `/api/diaries/:id` => JSON:MessageObject
-
-### Comment
-- POST `/api/diaries/:id/comments` JSON:CommentObject => JSON:MessageObject
-- GET `/api/diaries/:id/comments` => JSON:[]CommentObject (全てのコメントを古い順で)
-- GET `/api/diaries/:id/comments/:id` => JSON:CommentObject
-- PUT `/api/diaries/:id/comments/:id` JSON:CommentObject => JSON:CommentObject
-- DELETE `/api/diaries/:id/comments/:id` => JSON:MessageObject
