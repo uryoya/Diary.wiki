@@ -8,28 +8,41 @@ Welcome to the Diary wiki!
 
 > **カテゴリ**
 >
-> * HTTP_METHOD `/path/to/endpoint` RequestObject => ResponseObject (APIの表示)
->   - 👉 説明の文章
->   - 📝 備考欄
+> - HTTP_METHOD `/path/to/endpoint` RequestObject => ResponseObject (APIの表示)
+>   * 👉 説明の文章
+>   * 📝 備考欄
 
 #### Authentication
 
 - POST `/api/signin` JSON:SigninObject => JSON:MessageObject
+  * 👉 サインイン
 - POST `/api/signout` => JSON:MessageObject
+  * 👉 サインアウト
 
 #### User
 - POST `/api/users` JSON:UserObject => JSON:MessageObject,UserObject
+  * 👉 ユーザの追加
+  * 📝 ユーザの追加のプロセスがまだはっきり決まっていない。（管理者のみが追加できるのか、誰でも追加できるのか）
 - GET `/api/users` => JSON:[]UserObject
+  * 👉 ユーザ一覧
 - GET `/api/users/me` => JSON:UserObject
-- GET `/api/users/:id` => JSON:UserObject
-- GET `/api/users/:login` => JSON:UserObject
+  * 👉 サインインしているユーザ（自分自身）の情報を取得
+- GET `/api/users/:user_id` => JSON:UserObject
+  * 👉 任意のユーザの情報をユーザIDから取得
+- GET `/api/users/:login_id` => JSON:UserObject
+  * 👉 任意のユーザの情報をログインIDから取得
 - PUT `/api/users/me` JSON:UserObject => JSON:MessageObject,UserObject
+  * 👉 サインインしているユーザ（自分自身）のデータを更新
 - PUT `/api/users/me/avatar` BLOB:*.jpg => JSON:MessageObject,UserObejct
+  * 👉 サインインしているユーザ（自分自身）のアイコンを更新
 - DELETE `/api/users/me` => JSON:MessageObject
-- DELETE `/api/users/:id` => JSON:MessageObject
-  * Admin only
-- DELETE `/api/users/:login` => JSON:MessageObject
-  * Admin only
+  * 👉 サインインしているユーザ（自分自身）のアカウントを削除
+- DELETE `/api/users/:user_id` => JSON:MessageObject
+  * 👉 任意のユーザアカウントを削除（ユーザID指定）
+  * 📝 管理者のみ
+- DELETE `/api/users/:login_id` => JSON:MessageObject
+  * 👉 任意のユーザアカウントを削除（ログインID指定）
+  * 📝 管理者のみ
 
 #### Diary
 - POST `/api/diaries` JSON:DiaryObject => JSON:MessageObject,DiaryObject
