@@ -40,9 +40,9 @@ Welcome to the Diary wiki!
 #### Authentication
 <a name="authentication"></a>
 
-- POST `/api/signin` JSON:SigninObject => None
+- POST `/api/signin` JSON:SigninObject => JSON:MessageObject
   * 👉 サインイン
-- POST `/api/signout` => None
+- POST `/api/signout` => JSON:MessageObject
   * 👉 サインアウト
 
 #### User
@@ -53,21 +53,21 @@ Welcome to the Diary wiki!
   * 📝 ユーザの追加のプロセスがまだはっきり決まっていない。（管理者のみが追加できるのか、誰でも追加できるのか）
 - GET `/api/users` => JSON:[]UserObject
   * 👉 ユーザ一覧
-- ~GET `/api/users/me` => JSON:UserObject~
+- GET `/api/myself` => JSON:UserObject
   * 👉 サインインしているユーザ（自分自身）の情報を取得
 - GET `/api/users/:login_id` => JSON:UserObject
   * 👉 任意のユーザの情報をログインIDから取得
-- ~PUT `/api/users/me` JSON:UserObject => JSON:UserObject~
+- PUT `/api/myself` JSON:UserObject => JSON:UserObject
+  * 👉 サインインユーザのデータを更新
 - PUT `/api/users/:login_id` JSON:UserObject => JSON:UserObject
   * 👉 ユーザのデータを更新
   * 📝 サインインしているユーザ（自分自身）のみ
-- ~PUT `/api/users/me/avatar` BLOB:*.jpg => JSON:UserObejct~
+- PUT `/api/myself/avatar` BLOB:*.jpg => JSON:UserObejct
+  * 👉 サインインユーザのアイコンを更新
 - PUT `/api/users/:login_id/avatar` BLOB:*.jpg => JSON:UserObejct
   * 👉 ユーザのアイコンを更新
   * 📝 サインインしているユーザ（自分自身）のみ
-- DELETE `/api/users/me` => None
-  * 👉 サインインしているユーザ（自分自身）のアカウントを削除
-- DELETE `/api/users/:login_id` => None
+- DELETE `/api/users/:login_id` => JSON:MessageObject
   * 👉 任意のユーザアカウントを削除（ログインID指定）
   * 📝 管理者のみ
 
@@ -84,23 +84,23 @@ Welcome to the Diary wiki!
 - PUT `/api/diaries/:diary_id` => JSON:DiaryObject
   * 👉 任意の日報を更新
   * 📝 サインインユーザが書いた日報のみ更新できる
-- DELETE `/api/diaries/:diary_id` => None
+- DELETE `/api/diaries/:diary_id` => JSON:MessageObject
   * 👉 任意の日報を削除
   * 📝 サインインユーザが書いた日報のみ削除できる
 
 #### Comment
 <a name="comment"></a>
 
-- POST `/api/comments` JSON:CommentObject => None
+- POST `/api/comments` JSON:CommentObject => JSON:MessageObject
   * 👉 任意の日報にコメントを投稿
   * 📝 WebSocket APIから自分が投稿したコメントが流れます。
 - GET `/api/comments/:comment_id` => JSON:CommentObject
   * 👉 任意のコメントをコメントIDから取得
-- PUT `/api/comments/:comment_id` JSON:CommentObject => None
+- PUT `/api/comments/:comment_id` JSON:CommentObject => JSON:MessageObject
   * 👉 任意のコメントを更新
   * 📝 サインインユーザが書いた日報のみ更新できる
   * 📝 WebSocket APIから自分が更新したコメントが流れます。
-- DELETE `/api/comments/:comment_id` => None
+- DELETE `/api/comments/:comment_id` => JSON:MessageObject
   * 👉 任意のコメントを削除
   * 📝 サインインユーザが書いた日報のみ削除できる
   * 📝 WebSocket APIから自分が削除したコメントのイベントが流れます。
