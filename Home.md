@@ -91,18 +91,18 @@ Welcome to the Diary wiki!
 #### Comment
 <a name="comment"></a>
 
-- POST `/api/diaries/:diary_id/comments` JSON:CommentObject => None
+- POST `/api/comments` JSON:CommentObject => None
   * 👉 任意の日報にコメントを投稿
   * 📝 WebSocket APIから自分が投稿したコメントが流れます。
-- GET `/api/diaries/:diary_id/comments` => JSON:[]CommentObject
+- GET `/api/comments` => JSON:[]CommentObject
   * 👉 任意の日報につけられた全てのコメントを取得
-- GET `/api/diaries/:diary_id/comments/:comment_id` => JSON:CommentObject
+- GET `/api/comments/:comment_id` => JSON:CommentObject
   * 👉 任意のコメントをコメントIDから取得
-- PUT `/api/diaries/:diary_id/comments/:comment_id` JSON:CommentObject => None
+- PUT `/api/comments/:comment_id` JSON:CommentObject => None
   * 👉 任意のコメントを更新
   * 📝 サインインユーザが書いた日報のみ更新できる
   * 📝 WebSocket APIから自分が更新したコメントが流れます。
-- DELETE `/api/diaries/:diary_id/comments/:comment_id` => None
+- DELETE `/api/comments/:comment_id` => None
   * 👉 任意のコメントを削除
   * 📝 サインインユーザが書いた日報のみ削除できる
   * 📝 WebSocket APIから自分が削除したコメントのイベントが流れます。
@@ -149,6 +149,7 @@ Welcome to the Diary wiki!
 
 ```javascript
 {
+  "diary_id": Int,
   "body": String
 }
 ```
