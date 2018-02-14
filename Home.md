@@ -59,17 +59,13 @@ Welcome to the Diary wiki!
   * 👉 任意のユーザの情報をログインIDから取得
 - PUT `/api/myself` JSON:UserObject => JSON:UserObject
   * 👉 サインインユーザのデータを更新
-- PUT `/api/users/:login_id` JSON:UserObject => JSON:UserObject
-  * 👉 ユーザのデータを更新
   * 📝 サインインしているユーザ（自分自身）のみ
 - PUT `/api/myself/avatar` BLOB:*.jpg => JSON:UserObejct
   * 👉 サインインユーザのアイコンを更新
-- PUT `/api/users/:login_id/avatar` BLOB:*.jpg => JSON:UserObejct
-  * 👉 ユーザのアイコンを更新
   * 📝 サインインしているユーザ（自分自身）のみ
 - DELETE `/api/users/:login_id` => JSON:MessageObject
   * 👉 任意のユーザアカウントを削除（ログインID指定）
-  * 📝 管理者のみ
+  * 📝 管理者/サインインユーザのみ
 
 #### Diary
 <a name="diary"></a>
