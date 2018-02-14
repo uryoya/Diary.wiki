@@ -94,8 +94,6 @@ Welcome to the Diary wiki!
 - POST `/api/comments` JSON:CommentObject => None
   * 👉 任意の日報にコメントを投稿
   * 📝 WebSocket APIから自分が投稿したコメントが流れます。
-- GET `/api/comments` => JSON:[]CommentObject
-  * 👉 任意の日報につけられた全てのコメントを取得
 - GET `/api/comments/:comment_id` => JSON:CommentObject
   * 👉 任意のコメントをコメントIDから取得
 - PUT `/api/comments/:comment_id` JSON:CommentObject => None
