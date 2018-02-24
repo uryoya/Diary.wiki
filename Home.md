@@ -16,6 +16,7 @@ Welcome to the Diary wiki!
   * [Diary](#diary)
   * [Comment](#comment)
 - [Request Objects](#request-objects)
+  * [Signin Object](#req-signin-object)
   * [Create User Object](#req-create-user-object)
   * [User Object](#req-user-object)
   * [Diary Object](#req-diary-object)
