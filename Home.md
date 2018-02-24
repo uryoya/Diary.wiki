@@ -105,6 +105,16 @@ Welcome to the Diary wiki!
 
 - :memo: 更新(PUT)する際は、更新したい要素のみで送信できます。
 
+**SigninObject**
+<a name="req-signin-object"></a>
+
+```javascript
+{
+  "login": String,
+  "password": String,
+}
+```
+
 **CreateUserObject**
 <a name="req-create-user-object"></a>
 
